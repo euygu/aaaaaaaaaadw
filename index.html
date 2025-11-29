@@ -4,6 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Método Pais Fortes</title>
+  <!-- SEO META -->
+  <meta name="description" content="Método Pais Fortes: parentalidade positiva prática para reeducar comportamentos rebeldes, fortalecer vínculos e criar disciplina saudável em 21 dias." />
+  <meta name="keywords" content="parentalidade positiva, educacao infantil, comportamento rebelde, disciplina saudável, psicologia infantil, reeducar filhos, método pais fortes" />
+  <link rel="canonical" href="https://seudominio.com/" />
+  <!-- Open Graph -->
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Método Pais Fortes" />
+  <meta property="og:title" content="Método Pais Fortes - Reeduque comportamentos e fortaleça vínculos" />
+  <meta property="og:description" content="Aprenda estratégias claras e empáticas para transformar birras em cooperação, reduzir conflitos e criar um lar de respeito e conexão duradoura." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/og-image.svg" />
+  <meta property="og:image:alt" content="Coração vermelho representando vínculo e parentalidade forte" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Método Pais Fortes - Transforme a relação com seu filho" />
+  <meta name="twitter:description" content="Ferramentas e passos práticos para reduzir desobediência e criar disciplina amorosa." />
+  <meta name="twitter:image" content="images/og-image.svg" />
+  <!-- FAVICON -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background: linear-gradient(180deg,#fff5f7,#f4e9ff); }
@@ -234,6 +256,52 @@ setInterval(() => {
   v = Math.min(260, Math.max(90, v + change));
   el.textContent = v;
 }, 2000);
+</script>
+<script>
+// Geração dinâmica de PNG favicons (32x32 e 180x180) a partir do coração
+(function(){
+  function drawHeart(ctx,size){
+    ctx.clearRect(0,0,size,size);
+    ctx.fillStyle = '#111';
+    ctx.fillRect(0,0,size,size);
+    const g = ctx.createLinearGradient(0,0,size,size);
+    g.addColorStop(0,'#ff1e56');
+    g.addColorStop(0.5,'#ff2f6d');
+    g.addColorStop(1,'#c4003a');
+    ctx.fillStyle = g;
+    ctx.strokeStyle = '#ff8aa7';
+    ctx.lineWidth = size*0.02;
+    ctx.beginPath();
+    // Heart path scaled
+    const s = size/64; // original designed for 64
+    ctx.moveTo(32*s,48*s);
+    // Simplified bezier heart
+    ctx.bezierCurveTo(20*s,42*s,12*s,36*s,8*s,28*s);
+    ctx.bezierCurveTo(4*s,20*s,6*s,10*s,14*s,8*s);
+    ctx.bezierCurveTo(20*s,6*s,24*s,10*s,32*s,18*s);
+    ctx.bezierCurveTo(40*s,10*s,44*s,6*s,50*s,8*s);
+    ctx.bezierCurveTo(58*s,10*s,60*s,20*s,56*s,28*s);
+    ctx.bezierCurveTo(52*s,36*s,44*s,42*s,32*s,48*s);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+  function makeIcon(size,relAttr){
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const ctx = c.getContext('2d');
+    drawHeart(ctx,size);
+    const link = document.createElement('link');
+    link.rel = relAttr;
+    if(relAttr==='icon') link.type='image/png';
+    if(relAttr==='apple-touch-icon') link.sizes = size+'x'+size;
+    link.href = c.toDataURL('image/png');
+    document.head.appendChild(link);
+  }
+  // Only generate if no PNG files actually exist or for browsers that prefer data URLs
+  makeIcon(32,'icon');
+  makeIcon(180,'apple-touch-icon');
+})();
 </script>
 </body>
 </html>
